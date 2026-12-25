@@ -1,25 +1,61 @@
 export const services = [
   {
+    icon: "custom-software",
+    slug: "custom-software-development",
+    number: "01",
+    title: "Custom Software Development",
+    shortDescription:
+      "Purpose-built software for the workflows off-the-shelf tools cannot support well.",
+    introduction:
+      "When the way your business works is unique, forcing it into generic software creates friction. We scope and build focused software around your actual requirements, data and users.",
+    problems: [
+      "Packaged software cannot support a critical process.",
+      "Teams rely on spreadsheets and manual workarounds.",
+      "Separate systems need to share information.",
+      "A product idea needs a reliable technical foundation.",
+    ],
+    deliverables: [
+      "Requirements and solution architecture",
+      "Custom web software and APIs",
+      "Database and third-party integrations",
+      "Testing, deployment and maintenance plan",
+    ],
+    applications: ["Product teams", "Established businesses", "Complex internal workflows"],
+    faqs: [
+      {
+        question: "How do custom projects get scoped?",
+        answer:
+          "We begin with your goals, users and constraints, then agree on a practical scope and delivery plan before implementation starts.",
+      },
+      {
+        question: "Can the solution grow over time?",
+        answer:
+          "We plan for maintainability and change, while keeping the initial scope focused on the needs that matter most now.",
+      },
+    ],
+  },
+  {
     icon: "website",
     slug: "website-development",
-    number: "01",
-    title: "Website Design & Development",
+    number: "02",
+    title: "Website Development",
     shortDescription:
       "A clear, professional digital presence designed around your customers and business goals.",
     introduction:
-      "From a focused landing page to a custom web application, we plan and build responsive experiences that help people understand your business and take the next step.",
+      "From a focused landing page to a full business website, we plan and build responsive experiences that help people understand your business and take the next step.",
     problems: [
       "Your website no longer reflects the quality of your business.",
       "Customers struggle to find information or get in touch.",
-      "Your team needs a tailored web experience beyond a template.",
+      "Your site works poorly on mobile devices.",
+      "Updating content is slow or requires a developer.",
     ],
     deliverables: [
       "Business websites and landing pages",
       "Responsive, accessible interfaces",
-      "Custom web applications",
       "Content structure and on-page SEO foundations",
+      "Launch support and training",
     ],
-    applications: ["Professional services", "Healthcare and clinics", "Growing businesses"],
+    applications: ["Professional services", "Local businesses", "Growing businesses"],
     faqs: [
       {
         question: "Can you redesign an existing website?",
@@ -34,70 +70,37 @@ export const services = [
     ],
   },
   {
-    icon: "ecommerce",
-    slug: "ecommerce-solutions",
-    number: "02",
-    title: "E-commerce Solutions",
-    shortDescription:
-      "Thoughtful online shopping experiences that make it easier for customers to discover and buy.",
-    introduction:
-      "We help businesses plan and build online stores, connecting product presentation, checkout and the day-to-day tools needed to manage an online business.",
-    problems: [
-      "Your online store is difficult to browse or manage.",
-      "The buying journey has avoidable friction.",
-      "Your sales channels and business tools do not work well together.",
-    ],
-    deliverables: [
-      "Online store design and development",
-      "Shopify implementation",
-      "Payment and business-tool integrations",
-      "Responsive product and checkout experiences",
-    ],
-    applications: ["Retail and product brands", "Growing e-commerce businesses", "Direct-to-consumer shops"],
-    faqs: [
-      {
-        question: "Can you work with an existing store?",
-        answer:
-          "We can discuss improvements, integrations or a redesign for an existing store after understanding its platform and your goals.",
-      },
-      {
-        question: "Which e-commerce platform should I use?",
-        answer:
-          "The right choice depends on your catalogue, operations, budget and plans. We help compare the practical trade-offs before recommending an approach.",
-      },
-    ],
-  },
-  {
-    icon: "automation",
-    slug: "business-automation",
+    icon: "web-app",
+    slug: "web-application-development",
     number: "03",
-    title: "Business Automation",
+    title: "Web Application Development",
     shortDescription:
-      "Connect everyday processes and reduce repetitive work with practical automation.",
+      "Interactive web applications that run core business tasks reliably and securely.",
     introduction:
-      "We look for the manual handoffs and repeat tasks that slow a team down, then design right-sized workflows that fit how the business already operates.",
+      "Dashboards, portals, booking systems and internal tools: we build web applications that your team and customers use every day, with the structure to stay maintainable.",
     problems: [
-      "Repeated manual tasks consume time across the team.",
-      "Information is copied between disconnected tools.",
-      "Approvals and follow-ups are easy to miss.",
+      "A manual process needs a proper system behind it.",
+      "Your team works across disconnected spreadsheets and tools.",
+      "Customers or partners need self-service access.",
+      "An existing application is hard to change or extend.",
     ],
     deliverables: [
-      "Workflow automation",
-      "Business tool and API integrations",
-      "Process mapping and optimisation",
-      "Notifications and approval flows",
+      "Business portals and dashboards",
+      "Booking, quoting and internal tools",
+      "Authentication and role-based access",
+      "APIs, integrations and reporting",
     ],
-    applications: ["Professional services", "Retail operations", "Internal business processes"],
+    applications: ["Operations teams", "Customer portals", "Internal business tools"],
     faqs: [
       {
-        question: "Do we need to replace our current software?",
+        question: "Web application or website — which do we need?",
         answer:
-          "Not necessarily. We first assess your existing tools and look for useful integration or automation opportunities before proposing replacements.",
+          "If the main goal is to present information and take enquiries, a website is usually right. If people need to log in and do things — book, quote, track, report — that is a web application. We help you decide during discovery.",
       },
       {
-        question: "How do you choose what to automate?",
+        question: "Who owns the application and data?",
         answer:
-          "We start by understanding the process, its exceptions and its business value. Automation should make a reliable process easier, not hide a broken one.",
+          "You do. We build on foundations you control, with documentation and a handover so your business is never locked in.",
       },
     ],
   },
@@ -136,58 +139,94 @@ export const services = [
     ],
   },
   {
-    icon: "custom",
-    slug: "custom-digital-solutions",
+    icon: "automation",
+    slug: "business-process-automation",
     number: "05",
-    title: "Custom Digital Solutions",
+    title: "Business Process Automation",
     shortDescription:
-      "Purpose-built software for requirements that off-the-shelf tools do not quite meet.",
+      "Connect everyday processes and reduce repetitive work with practical automation.",
     introduction:
-      "When standard tools do not fit the way your business works, we help shape a custom solution with a clear scope, maintainable foundations and room to evolve.",
+      "We look for the manual handoffs and repeat tasks that slow a team down, then design right-sized workflows that fit how the business already operates.",
     problems: [
-      "Your workflows do not fit the limits of existing software.",
-      "Important business information lives in disconnected systems.",
-      "A product idea needs technical planning and implementation.",
+      "Repeated manual tasks consume time across the team.",
+      "Information is copied between disconnected tools.",
+      "Approvals and follow-ups are easy to miss.",
     ],
     deliverables: [
-      "Tailored business software",
-      "Custom web applications and SaaS platforms",
-      "API and system integrations",
-      "Digital transformation project support",
+      "Workflow automation",
+      "Business tool and API integrations",
+      "Process mapping and optimisation",
+      "Notifications and approval flows",
     ],
-    applications: ["Startups and product teams", "Established businesses", "Complex internal workflows"],
+    applications: ["Professional services", "Retail operations", "Internal business processes"],
     faqs: [
       {
-        question: "How do custom projects get scoped?",
+        question: "Do we need to replace our current software?",
         answer:
-          "We begin with your goals, users and constraints, then agree on a practical scope and delivery plan before implementation starts.",
+          "Not necessarily. We first assess your existing tools and look for useful integration or automation opportunities before proposing replacements.",
       },
       {
-        question: "Can the solution grow over time?",
+        question: "How do you choose what to automate?",
         answer:
-          "We plan for maintainability and change, while keeping the initial scope focused on the needs that matter most now.",
+          "We start by understanding the process, its exceptions and its business value. Automation should make a reliable process easier, not hide a broken one.",
+      },
+    ],
+  },
+  {
+    icon: "uiux",
+    slug: "ui-ux-product-design",
+    number: "06",
+    title: "UI/UX & Product Design",
+    shortDescription:
+      "Interfaces and product experiences that feel clear, considered and easy to use.",
+    introduction:
+      "Good design is not decoration: it is how a product explains itself. We design interfaces around real user tasks, so your product needs less training and wins fewer frustrations.",
+    problems: [
+      "Users get confused or stuck inside your product.",
+      "Screens have grown organically and lost consistency.",
+      "A product idea needs to be shaped before development.",
+      "Drop-offs happen at specific steps of a journey.",
+    ],
+    deliverables: [
+      "UX flows and interface design",
+      "Design systems and reusable components",
+      "Prototypes for validation before build",
+      "Design-to-development handover",
+    ],
+    applications: ["New digital products", "Existing app improvements", "Brand-aligned interfaces"],
+    faqs: [
+      {
+        question: "Can you design without building?",
+        answer:
+          "Yes. We can deliver validated designs and prototypes your team or another partner can implement, with a clean design-to-development handover.",
+      },
+      {
+        question: "Do you involve users in the process?",
+        answer:
+          "Where possible, yes. Even lightweight feedback sessions catch misunderstandings early, before they are expensive to fix.",
       },
     ],
   },
   {
     icon: "cloud",
-    slug: "cloud-technology-solutions",
-    number: "06",
-    title: "Cloud & Technology Solutions",
+    slug: "cloud-deployment-maintenance",
+    number: "07",
+    title: "Cloud, Deployment & Maintenance",
     shortDescription:
-      "Modern cloud application and deployment support, matched to your operational needs.",
+      "Dependable hosting, releases and upkeep so your software keeps working as you grow.",
     introduction:
-      "We help businesses plan, build and deploy cloud-based applications with a focus on sensible architecture, maintainability and dependable operations.",
+      "A digital experience is only as reliable as the systems behind it. We help teams deploy applications cleanly and keep them maintained, monitored and up to date.",
     problems: [
-      "A growing application needs a more suitable hosting approach.",
-      "Deployment processes are unclear or difficult to maintain.",
-      "Technology choices need to support future requirements.",
+      "Deployment is stressful and inconsistent.",
+      "A system needs a more dependable operating foundation.",
+      "Updates and security patches are easy to defer.",
+      "Nobody owns keeping the application healthy.",
     ],
     deliverables: [
-      "Cloud-based application development",
-      "Deployment and release support",
-      "Integration and architecture planning",
-      "Scalable technology foundations",
+      "Cloud application setup and deployment",
+      "Environments, releases and backups",
+      "Ongoing maintenance and updates",
+      "Technical documentation and handover",
     ],
     applications: ["Web platforms", "Business applications", "Digital products and services"],
     faqs: [
@@ -205,128 +244,30 @@ export const services = [
   },
 ] as const;
 
-export const projects = [
-  {
-    slug: "access360",
-    name: "Access360",
-    type: "Visitor management system",
-    description:
-      "A visitor management solution concept focused on registration, approval workflows and access tracking.",
-    visual: "access",
-    focusAreas: ["Visitor registration", "Approval workflows", "Access tracking"],
-  },
-  {
-    slug: "dahera",
-    name: "Dahéra",
-    type: "E-commerce implementation",
-    description:
-      "An online jewellery retail experience focused on product presentation and a clear customer shopping journey.",
-    visual: "commerce",
-    focusAreas: ["Product presentation", "E-commerce functionality", "Customer shopping journey"],
-  },
-  {
-    slug: "business-management-system",
-    name: "Business Management System",
-    type: "Concept demonstration",
-    description:
-      "A concept for bringing sales tracking, inventory, reporting and customer management into one workflow.",
-    visual: "management",
-    focusAreas: ["Sales tracking", "Inventory management", "Reporting and customer management"],
-  },
-];
+export const featuredProject = {
+  slug: "global-cnc-traders",
+  name: "Global CNC Traders",
+  type: "Custom Business Management Solution",
+  description:
+    "A custom business management solution developed to streamline daily operations, sales, inventory and business reporting.",
+  focusAreas: [
+    "Sales and invoicing",
+    "Inventory management",
+    "Customer and supplier records",
+    "Quotations and purchasing",
+    "Business reports",
+    "Monthly financial and sales reporting",
+    "Stock valuation",
+    "Automated database and application backups",
+  ],
+} as const;
 
-export const insights = [
-  {
-    slug: "digital-presence-for-growing-businesses",
-    category: "Digital Growth",
-    title: "Why Every Growing Business Needs a Digital Presence",
-    description:
-      "Customers often look online before they get in touch. Explore what a credible digital presence means for a growing business.",
-    readingTime: "6 min read",
-    sections: [
-      {
-        heading: "Your website is often the first introduction",
-        paragraphs: [
-          "Before someone calls, visits or asks for a recommendation, they may look for your business online. A clear digital presence helps them understand what you do, who you help and how to take the next step.",
-          "That presence does not need to be complicated. A useful website, accurate contact details and consistent information across your channels can make it easier for people to decide whether you are the right fit.",
-        ],
-      },
-      {
-        heading: "Clarity matters more than complexity",
-        paragraphs: [
-          "A site can look polished and still leave a visitor unsure what the business offers. Start with the questions customers actually ask: what do you provide, who is it for, what happens next and how can someone reach you?",
-          "Answering those questions plainly is more valuable than adding features that do not support the customer journey. Clear page structure, readable content and a straightforward enquiry path are a strong foundation.",
-        ],
-      },
-      {
-        heading: "Build a foundation you can maintain",
-        paragraphs: [
-          "A digital presence should reflect the current business and be manageable by the people responsible for it. Think about who will update the site, how new services will be added and what information needs to stay current.",
-          "Treat your website as an evolving business tool. Review it when your offer changes, listen to customer questions and improve the parts of the experience that create friction.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "simplifying-business-operations-with-automation",
-    category: "Automation",
-    title: "How Automation Can Simplify Business Operations",
-    description:
-      "A practical way to spot repetitive work and decide which processes are ready for automation.",
-    readingTime: "7 min read",
-    sections: [
-      {
-        heading: "Start with the work, not the tool",
-        paragraphs: [
-          "Automation is most useful when it addresses a real operational need. Begin by noticing repeated tasks, routine handoffs and information that people have to enter in more than one place.",
-          "Ask the team where time is lost and which steps are easy to overlook. A short process walkthrough often reveals more than choosing a platform before the problem is understood.",
-        ],
-      },
-      {
-        heading: "Make the process clear first",
-        paragraphs: [
-          "A process that is inconsistent or unclear can be difficult to automate well. Map its usual steps, identify exceptions and agree who owns each decision before changing how the work is done.",
-          "Then choose a focused first improvement. For example, an automation might route an enquiry to the right person or send a reminder when an approval is waiting. The goal is to remove unnecessary repetition while keeping people in control of important decisions.",
-        ],
-      },
-      {
-        heading: "Keep it understandable",
-        paragraphs: [
-          "Teams need to know what an automated workflow does, what happens when something goes wrong and who can update it. Clear ownership and simple documentation help prevent a useful automation from becoming an invisible dependency.",
-          "Review the workflow after it is in use. Confirm that it still fits the process, handles the important exceptions and is making work easier for the people who rely on it.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "choosing-an-ecommerce-platform",
-    category: "E-commerce",
-    title: "Choosing the Right E-commerce Platform for Your Business",
-    description:
-      "Compare cost, control and speed to market when choosing how to sell online.",
-    readingTime: "8 min read",
-    sections: [
-      {
-        heading: "Start with how you sell",
-        paragraphs: [
-          "The right e-commerce platform depends on the way your business operates. Consider your catalogue, fulfilment process, payment requirements, existing tools and the amount of time your team can spend managing the store.",
-          "Write down the essentials before comparing platforms. Separating must-haves from preferences helps keep a platform decision grounded in the needs of the business.",
-        ],
-      },
-      {
-        heading: "Balance speed, flexibility and ownership",
-        paragraphs: [
-          "Hosted services can make it quicker to get a store running and can include useful operational features. They also come with platform rules, subscription costs and limits that should be understood before committing.",
-          "A more customised build can provide flexibility for specific requirements, but it usually demands more planning and ongoing technical care. Neither route is automatically better; the trade-off depends on your priorities and available resources.",
-        ],
-      },
-      {
-        heading: "Plan for the whole customer journey",
-        paragraphs: [
-          "A store is more than a product catalogue. Think through discovery, product details, checkout, order updates, returns and the internal work needed to fulfil an order.",
-          "Choose an approach your team can operate and your customers can use comfortably. Starting with a clear, manageable scope makes it easier to learn from real use and improve the experience over time.",
-        ],
-      },
-    ],
-  },
-];
+export const processSteps = [
+  { number: "01", title: "Discover", description: "Understand your business, goals and requirements." },
+  { number: "02", title: "Plan", description: "Agree on scope, priorities and a practical solution." },
+  { number: "03", title: "Design", description: "Shape the experience and technical approach." },
+  { number: "04", title: "Develop", description: "Build, test and refine the agreed solution." },
+  { number: "05", title: "Deliver", description: "Deploy, hand over and support what we built." },
+] as const;
+
+export type Service = (typeof services)[number];

@@ -6,22 +6,22 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   Building2,
-  Check,
   Cloud,
   Code2,
   Globe2,
   HeartPulse,
-  Smartphone,
+  LayoutDashboard,
   ShoppingBag,
+  Smartphone,
   Store,
   Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { services, projects } from "@/lib/content";
+import { featuredProject, processSteps, services } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Digital Solutions for Growing Businesses",
+  title: "Digital Solutions Studio for Growing Businesses",
   description: siteConfig.description,
 };
 
@@ -45,26 +45,20 @@ const principles = [
 
 const industries = [
   { title: "Healthcare & clinics", description: "Make information and appointment journeys clearer.", icon: HeartPulse },
-  { title: "Restaurants & cafes", description: "Support discovery, ordering and day-to-day operations.", icon: Store },
+  { title: "Retail & trading", description: "Bring sales, stock and reporting into one place.", icon: Store },
   { title: "Real estate", description: "Present properties and connect enquiries with your team.", icon: Building2 },
   { title: "E-commerce", description: "Create a considered online shopping experience.", icon: ShoppingBag },
   { title: "Professional services", description: "Help clients understand your expertise and get in touch.", icon: BriefcaseBusiness },
   { title: "Growing businesses", description: "Connect useful technology with the way your business works.", icon: Workflow },
 ];
 
-const process = [
-  { number: "01", title: "Discover", description: "Understand your business, objectives and requirements." },
-  { number: "02", title: "Design", description: "Plan the experience and technical solution around your needs." },
-  { number: "03", title: "Develop", description: "Build, test and refine the agreed solution together." },
-  { number: "04", title: "Launch", description: "Deploy the finished work and provide agreed support." },
-];
-
 const serviceIcons = {
+  "custom-software": Code2,
   website: Globe2,
-  ecommerce: ShoppingBag,
-  automation: Workflow,
+  "web-app": LayoutDashboard,
   mobile: Smartphone,
-  custom: Code2,
+  automation: Workflow,
+  uiux: BriefcaseBusiness,
   cloud: Cloud,
 };
 
@@ -86,21 +80,21 @@ export default function HomePage() {
           <div className="relative z-10 max-w-2xl">
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-blue-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
-              Your Digital Technology Partner
+              SraSphere — Digital Solutions Studio
             </p>
             <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-              Turning Business Challenges Into{" "}
+              Turning Ideas Into{" "}
               <span className="bg-gradient-to-r from-blue-300 to-cyan-200 bg-clip-text text-transparent">
                 Digital Solutions.
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              We help businesses establish their digital presence, streamline operations and build technology that
-              supports long-term growth.
+              We design and develop digital experiences, custom software and intelligent business solutions that
+              help businesses operate smarter and grow faster.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" className="gap-2">
-                Start a Project <ArrowRight aria-hidden="true" size={16} />
+              <ButtonLink href="/request-a-quote" className="gap-2">
+                Start Your Project <ArrowRight aria-hidden="true" size={16} />
               </ButtonLink>
               <ButtonLink
                 href="/services"
@@ -184,23 +178,33 @@ export default function HomePage() {
               const Icon = serviceIcons[service.icon];
 
               return (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-700">
-                    <Icon aria-hidden="true" size={21} />
-                  </span>
-                  <span className="text-xs font-semibold tracking-widest text-slate-400">{service.number}</span>
-                </div>
-                <h3 className="mt-6 text-lg font-semibold">{service.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{service.shortDescription}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700">
-                  Learn more <ArrowRight aria-hidden="true" size={15} className="transition group-hover:translate-x-1" />
-                </span>
-              </Link>
+                <article
+                  key={service.slug}
+                  className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                      <Icon aria-hidden="true" size={21} />
+                    </span>
+                    <span className="text-xs font-semibold tracking-widest text-slate-400">{service.number}</span>
+                  </div>
+                  <h3 className="mt-6 text-lg font-semibold">{service.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{service.shortDescription}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                    >
+                      Explore Solutions <ArrowRight aria-hidden="true" size={15} />
+                    </Link>
+                    <Link
+                      href={`/request-a-quote?service=${service.slug}`}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-800 hover:text-blue-700"
+                    >
+                      Discuss Your Project <ArrowRight aria-hidden="true" size={15} />
+                    </Link>
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -258,37 +262,49 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="section-eyebrow">Selected work</p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Ideas made tangible.</h2>
-              <p className="mt-4 text-base leading-7 text-slate-600">
-                A selection of project work and clearly labelled concept demonstrations.
+              <p className="section-eyebrow">Featured project</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Work that shows how we think.</h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+                A closer look at how we approach real business problems with practical software.
               </p>
             </div>
             <LinkArrow href="/work" label="View our work" />
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {projects.map((project) => (
-              <Link
-                key={project.name}
-                href={`/work/${project.slug}`}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/5"
-              >
-                <ProjectVisual kind={project.visual} />
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">{project.type}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{project.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{project.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
-                    View project <ArrowRight aria-hidden="true" size={15} className="transition group-hover:translate-x-1" />
-                  </span>
+          <article className="mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <div className="grid lg:grid-cols-[1fr_1.2fr]">
+              <div className="relative flex min-h-64 items-center justify-center overflow-hidden bg-[#0B1320] p-8">
+                <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(37,99,235,0.36),transparent_48%)]" />
+                <ProjectVisual />
+              </div>
+              <div className="p-6 sm:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
+                  {featuredProject.type}
+                </p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight">{featuredProject.name}</h3>
+                <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">{featuredProject.description}</p>
+                <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                  {featuredProject.focusAreas.map((area) => (
+                    <li key={area} className="flex items-start gap-2 text-sm leading-6 text-slate-700">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <ButtonLink href={`/work/${featuredProject.slug}`} className="gap-2">
+                    View project <ArrowRight aria-hidden="true" size={15} />
+                  </ButtonLink>
+                  <ButtonLink
+                    href={`/request-a-quote?service=custom-software-development`}
+                    variant="secondary"
+                    className="border-slate-300 bg-white text-slate-800 hover:border-blue-300 hover:text-blue-700"
+                  >
+                    Discuss a similar project
+                  </ButtonLink>
                 </div>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-5 text-xs leading-5 text-slate-500">
-            Portfolio examples include academic, internal and concept work. Concept demonstrations are not presented as
-            completed client engagements.
-          </p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -297,11 +313,11 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <p className="section-eyebrow">A clear process</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              From business challenge to digital solution.
+              From idea to delivered solution.
             </h2>
           </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((step) => (
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step) => (
               <li key={step.number} className="border-t-2 border-blue-100 pt-5">
                 <p className="text-sm font-bold tracking-widest text-blue-600">{step.number}</p>
                 <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
@@ -316,13 +332,15 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 overflow-hidden rounded-[2rem] bg-[#0B1320] px-6 py-10 text-white sm:px-10 sm:py-14 lg:flex-row lg:items-center lg:px-14">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">Let&apos;s talk</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Ready to take your business online?</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Have an Idea? Let&apos;s Build It.
+            </h2>
             <p className="mt-4 text-base leading-7 text-slate-300">
-              Let&apos;s discuss your ideas and find the right digital solution for your business.
+              Tell us what you want to achieve and we&apos;ll help you find the right digital solution.
             </p>
           </div>
-          <ButtonLink href="/contact" className="shrink-0 gap-2 self-start lg:self-auto">
-            Let&apos;s Talk <ArrowRight aria-hidden="true" size={16} />
+          <ButtonLink href="/request-a-quote" className="shrink-0 gap-2 self-start lg:self-auto">
+            Request a Quote <ArrowRight aria-hidden="true" size={16} />
           </ButtonLink>
         </div>
       </section>
@@ -338,46 +356,29 @@ function LinkArrow({ href, label }: { href: string; label: string }) {
   );
 }
 
-function ProjectVisual({ kind }: { kind: string }) {
+function ProjectVisual() {
   return (
-    <div className="relative h-52 overflow-hidden bg-[#0B1320] p-5">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(37,99,235,0.35),transparent_44%)]" />
-      {kind === "access" && (
-        <div className="relative mx-auto grid h-full max-w-[290px] grid-cols-[0.7fr_1.3fr] gap-3 rounded-xl border border-white/15 bg-slate-900/80 p-3 shadow-2xl">
-          <div className="rounded-lg bg-blue-600/20 p-3">
-            <div className="h-3 w-12 rounded bg-blue-300/70" />
-            <div className="mt-5 space-y-2">{[1, 2, 3].map((item) => <div key={item} className="h-1.5 rounded bg-white/15" />)}</div>
+    <div className="relative w-full max-w-[330px] rounded-xl border border-white/15 bg-slate-900/80 p-4 shadow-2xl">
+      <div className="flex items-center justify-between">
+        <span className="h-2 w-24 rounded bg-white/40" />
+        <span className="rounded-full bg-blue-400/20 px-2 py-1 text-[9px] text-blue-200">LIVE SYSTEM</span>
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {["Sales", "Stock", "Reports"].map((label) => (
+          <div key={label} className="rounded-md bg-white/[0.06] p-2">
+            <span className="block h-1.5 w-8 rounded bg-blue-200/60" />
+            <span className="mt-2 block text-[9px] text-slate-300">{label}</span>
           </div>
-          <div className="space-y-2 rounded-lg bg-white/[0.04] p-3">
-            <div className="flex items-center justify-between"><span className="h-2 w-14 rounded bg-white/40" /><span className="h-4 w-10 rounded-full bg-emerald-300/20" /></div>
-            {[1, 2, 3].map((item) => <div key={item} className="flex h-7 items-center gap-2 rounded bg-white/[0.05] px-2"><span className="h-3 w-3 rounded-full bg-blue-300/60" /><span className="h-1.5 w-20 rounded bg-white/20" /></div>)}
-          </div>
-        </div>
-      )}
-      {kind === "commerce" && (
-        <div className="relative mx-auto flex h-full max-w-[290px] items-center gap-3 rounded-xl border border-white/15 bg-slate-900/80 p-3 shadow-2xl">
-          <div className="grid h-full flex-1 grid-cols-2 gap-2">
-            {["from-blue-300/30 to-cyan-200/5", "from-amber-200/25 to-orange-100/5"].map((tone) => (
-              <div key={tone} className={`rounded-lg bg-gradient-to-br ${tone}`} />
-            ))}
-          </div>
-          <div className="flex w-[42%] flex-col justify-center">
-            <div className="h-2 w-12 rounded bg-white/50" />
-            <div className="mt-3 h-1.5 w-full rounded bg-white/15" />
-            <div className="mt-1.5 h-1.5 w-4/5 rounded bg-white/15" />
-            <div className="mt-4 h-6 w-20 rounded-full bg-blue-500/70" />
-          </div>
-        </div>
-      )}
-      {kind === "management" && (
-        <div className="relative mx-auto h-full max-w-[290px] rounded-xl border border-white/15 bg-slate-900/80 p-4 shadow-2xl">
-          <div className="flex items-center justify-between"><div className="h-2 w-20 rounded bg-white/35" /><div className="h-5 w-5 rounded-full bg-blue-300/40" /></div>
-          <div className="mt-4 grid grid-cols-3 gap-2">{[1, 2, 3].map((item) => <div key={item} className="h-8 rounded-md bg-white/[0.06]" />)}</div>
-          <div className="mt-3 flex h-[4.5rem] items-end gap-2 rounded-lg bg-white/[0.04] px-4 pt-3">{[35, 55, 42, 75, 58, 88, 66, 94].map((height, index) => <div key={index} style={{ height: `${height}%` }} className="flex-1 rounded-t-sm bg-gradient-to-t from-blue-700 to-cyan-300/80" />)}</div>
-        </div>
-      )}
-      <div className="absolute bottom-3 right-4 inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-300">
-        <Check aria-hidden="true" size={11} /> Project visual
+        ))}
+      </div>
+      <div className="mt-3 flex h-20 items-end gap-2 rounded-lg bg-white/[0.04] px-4 pt-3">
+        {[42, 61, 48, 78, 57, 88, 69, 94].map((height, index) => (
+          <div
+            key={index}
+            style={{ height: `${height}%` }}
+            className="flex-1 rounded-t-sm bg-gradient-to-t from-blue-700 to-cyan-300/80"
+          />
+        ))}
       </div>
     </div>
   );

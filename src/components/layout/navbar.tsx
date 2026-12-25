@@ -50,8 +50,8 @@ export function Navbar() {
 
         <div className="hidden items-center gap-5 md:flex">
           {navLinks}
-          <ButtonLink href="/contact" className="h-10 gap-2 px-5">
-            Let&apos;s Talk <ArrowRight aria-hidden="true" size={15} />
+          <ButtonLink href="/request-a-quote" className="h-10 gap-2 px-5">
+            Request a Quote <ArrowRight aria-hidden="true" size={15} />
           </ButtonLink>
         </div>
 
@@ -79,11 +79,11 @@ export function Navbar() {
             <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:px-2">
               {navLinks}
               <Link
-                href="/contact"
+                href="/request-a-quote"
                 onClick={() => setIsOpen(false)}
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
               >
-                Let&apos;s Talk <ArrowRight aria-hidden="true" size={15} />
+                Request a Quote <ArrowRight aria-hidden="true" size={15} />
               </Link>
             </div>
           </motion.div>

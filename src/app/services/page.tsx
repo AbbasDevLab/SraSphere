@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { ArrowRight, Cloud, Code2, Globe2, ShoppingBag, Smartphone, Workflow } from "lucide-react";
+import { ArrowRight, Cloud, Code2, Globe2, LayoutDashboard, Smartphone, Workflow, PenTool } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { services } from "@/lib/content";
 
 const serviceIcons = {
+  "custom-software": Code2,
   website: Globe2,
-  ecommerce: ShoppingBag,
-  automation: Workflow,
+  "web-app": LayoutDashboard,
   mobile: Smartphone,
-  custom: Code2,
+  automation: Workflow,
+  uiux: PenTool,
   cloud: Cloud,
 };
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore website development, e-commerce, business automation, mobile apps, custom software and cloud technology services from SraSphere.",
+    "Custom software, website and web application development, mobile apps, business automation, UI/UX design and cloud deployment from SraSphere.",
 };
 
 export default function ServicesPage() {
@@ -50,12 +51,20 @@ export default function ServicesPage() {
                 </div>
                 <h2 className="mt-6 text-xl font-semibold">{service.title}</h2>
                 <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{service.shortDescription}</p>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900"
-                >
-                  Explore service <ArrowRight aria-hidden="true" size={16} />
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                  >
+                    Explore Solutions <ArrowRight aria-hidden="true" size={16} />
+                  </Link>
+                  <Link
+                    href={`/request-a-quote?service=${service.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-800 hover:text-blue-700"
+                  >
+                    Discuss Your Project <ArrowRight aria-hidden="true" size={15} />
+                  </Link>
+                </div>
               </article>
             );
           })}
@@ -70,8 +79,8 @@ export default function ServicesPage() {
               Tell us what you are trying to solve. We&apos;ll help you explore a practical next step.
             </p>
           </div>
-          <ButtonLink href="/contact" className="shrink-0 gap-2">
-            Discuss your project <ArrowRight aria-hidden="true" size={16} />
+          <ButtonLink href="/request-a-quote" className="shrink-0 gap-2">
+            Request a Quote <ArrowRight aria-hidden="true" size={16} />
           </ButtonLink>
         </div>
       </section>
